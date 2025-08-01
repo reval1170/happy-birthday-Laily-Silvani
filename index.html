@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SELAMAT ULANG TAHUN ISTRI MASADEPANKU</title>
+    <meta name="language" content="en-US">
+    <meta name="title" content="SELAMAT ULANG TAHUN ISTRI MASADEPANKU">
+    <meta name="description" content="Collecting this wasn't easy — your star is my motivation to keep going! Contributions are welcome too.">
+    <link rel="icon" type="image/x-icon" href="https://cdn.jsdelivr.net/gh/sun0225SUN/photos/img/20210715233345.png">
+    <link rel="stylesheet" href="css/love.css">
+</head>
+
+
+<body>
+    <!-- Tombol Start -->
+    <div id="start-btn-wrapper">
+        <button id="start-btn">Happy Birthday Laily Silvani</button>
+    </div>
+
+    <audio id="audios" preload="auto">
+        <source src="MP3/2.mp3" />
+    </audio>
+
+    <div class="container" onselectstart="return false;" unselectable="on" style="user-select:none;">
+
+        <div class="body_left">
+            <img src="images/biubiubiu.gif" alt="" ondragstart='return false;'>
+        </div>
+
+        <div class="body_center love">
+            <div class="block">
+                <div class="div1"></div>
+                <div class="div2"></div>
+                <div class="div3"></div>
+                <div class="div4"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="border">
+            <div class="border-top"></div>
+            <div class="border-bottom"></div>
+        </div>
+    </div>
+
+    <button id="play-audio-btn">happy birthday Laily Silvani</button>
+    <audio id="birthday-audio" src="audio/happy-birthday.mp3"></audio>
+    <script>
+        document.getElementById('play-audio-btn').addEventListener('click', function() {
+            var audio = document.getElementById('birthday-audio');
+            audio.play();
+        });
+        // Tambahkan event listener untuk memutar ulang audio setelah selesai
+        document.getElementById('birthday-audio').addEventListener('ended', function() {
+            this.currentTime = 0;
+            this.play();
+        });
+    </script>
+    <script type="text/javascript" src="js/love.js"></script>
+    <script>
+        // Sembunyikan semua elemen utama sebelum tombol diklik
+        document.querySelector('.container').style.display = 'none';
+        document.querySelector('.footer').style.display = 'none';
+        document.querySelector('.body_left').style.display = 'none';
+
+        // Pause audio sebelum tombol diklik
+        var audio = document.getElementById('audios');
+        audio.pause();
+        audio.currentTime = 0;
+
+        // Sembunyikan animasi happy birthday jika sudah ada
+        var msg = document.querySelector('.happy-birthday-message');
+        if (msg) msg.style.display = 'none';
+
+        document.getElementById('start-btn').onclick = function() {
+            // Tampilkan semua elemen utama
+            document.querySelector('.container').style.display = '';
+            document.querySelector('.footer').style.display = '';
+            document.querySelector('.body_left').style.display = '';
+            // Mainkan audio
+            audio.muted = false;
+            audio.play().catch(()=>{});
+            // Mulai animasi love.js
+            if (typeof window.startLoveAnimation === 'function') {
+                window.startLoveAnimation();
+            }
+            // Sembunyikan tombol
+            document.getElementById('start-btn-wrapper').style.display = 'none';
+        };
+    </script>
+</body>
+
+</html>
